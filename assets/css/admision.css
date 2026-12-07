@@ -1,9 +1,16 @@
 /* ===== ADMISIÓN: coral + crema ===== */
 [data-barba-namespace="admision"]{background:var(--cream)}
-.a-hero{background:var(--coral);color:var(--night);padding:160px 0 var(--s12);min-height:80svh;display:grid;align-items:end}
+.a-hero{background:var(--coral);color:var(--night);padding:128px 0 var(--s12);display:grid;align-items:end}
 .a-hero .wrap{display:grid;gap:var(--s3)}
 .a-hero__t{font-size:clamp(2.75rem,9.4vw,9rem)}
 .a-hero .label{color:var(--night)}
+.a-hero__ph{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);margin-bottom:var(--s4)}
+.a-hero__ph .ph{aspect-ratio:4/3}
+.a-hero__ph .ph:nth-child(2){transform:translateY(var(--s2))}
+@media(max-width:699px){.a-hero__ph{grid-template-columns:1fr 1fr}.a-hero__ph .ph:nth-child(3){display:none}}
+.a-hero__cta{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.a-hero__facts{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.a-hero__facts .chip{color:var(--night)}
 
 .table{background:var(--cream)}
 .trows{margin-top:var(--s6);border-top:2px solid var(--night)}

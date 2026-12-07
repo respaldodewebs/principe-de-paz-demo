@@ -69,10 +69,10 @@ p{max-width:65ch}
 .w>span{display:inline-block;will-change:transform}
 .ch{display:inline-block;will-change:transform}
 
-/* ===== fotos: nunca cortadas ===== */
+/* ===== fotos: llenan todo el recuadro, sin difuminado ===== */
 .ph{position:relative;overflow:hidden;background:var(--cream-d);isolation:isolate}
-.ph::before{content:"";position:absolute;inset:-8%;background:var(--bg,none) center/cover;filter:blur(28px) brightness(.55) saturate(1.1);z-index:-1}
-.ph>img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.ph::before{display:none}
+.ph>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .ph.warm>img,.ph>img{filter:saturate(.96) sepia(.06)}
 .r-4-5{aspect-ratio:4/5}.r-1-1{aspect-ratio:1/1}.r-16-9{aspect-ratio:16/9}.r-21-9{aspect-ratio:21/9}.r-9-16{aspect-ratio:9/16}
 .round2{border-radius:var(--r2)}.round3{border-radius:var(--r3)}
@@ -196,7 +196,6 @@ body.menu-open .header{color:var(--cream);background:transparent}
 
 /* ===== responsive y rendimiento en celular ===== */
 @media(max-width:767px){
-  .ph::before{filter:blur(14px) brightness(.55);inset:-4%}
   .next{height:min(100svh,760px)}
   .menu{padding-top:88px}
   .menu__links a{font-size:clamp(2rem,10vw,3rem)}
