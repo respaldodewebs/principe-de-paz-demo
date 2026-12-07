@@ -1,0 +1,71 @@
+/* ===== NOSOTROS: azul noche + crema, ritmo pausado ===== */
+.n-hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--night);color:var(--cream);display:grid;align-items:end}
+.n-hero__ph{position:absolute;inset:0;transform-origin:50% 40%}
+.n-hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,33,61,.4) 0%,rgba(20,33,61,.1) 40%,rgba(20,33,61,.85) 100%)}
+.n-hero__t{position:relative;padding-bottom:var(--s12);display:grid;gap:var(--s2)}
+.n-hero__t h1{max-width:16ch;font-size:var(--fs-h1)}
+
+.chapters{background:var(--night);color:var(--cream);display:grid;grid-template-columns:1fr}
+.chapters__sticky{position:sticky;align-self:start;top:0;height:46svh;z-index:2;background:var(--night);padding:72px var(--gutter) var(--s2)}
+.chapters__frame{position:relative;height:100%;border-radius:var(--r2);overflow:hidden}
+.chapters__ph{position:absolute;inset:0;opacity:0}
+.chapters__ph:first-child{opacity:1}
+.chapters__idx{display:none;position:absolute;left:calc(var(--gutter) + 16px);bottom:var(--s3);color:var(--cream);z-index:3}
+.chapters__txt{padding:0 var(--gutter)}
+.chap{min-height:70svh;display:grid;align-content:center;gap:var(--s2);padding-block:var(--s6)}
+.chap .label{color:var(--yellow)}
+.chap p+p{color:var(--gray-l)}
+@media(min-width:900px){
+  .chapters{grid-template-columns:1fr 1fr}
+  .chapters__sticky{height:100svh;padding:96px var(--s3) var(--s6) var(--gutter)}
+  .chapters__idx{display:block}
+  .chapters__txt{padding:0 var(--gutter) 0 var(--s6)}
+  .chap{min-height:100svh}
+}
+
+.mv{background:var(--cream)}
+.mv__grid{display:grid;gap:var(--s4)}
+@media(min-width:900px){.mv__grid{grid-template-columns:1fr 1fr}}
+.mv__box{padding:var(--s6);border-radius:var(--r3);display:grid;gap:var(--s2);align-content:start}
+.mv__box--l{background:var(--night);color:var(--cream)}
+.mv__box--l .label{color:var(--yellow)}
+.mv__box--r{background:var(--white);color:var(--night);box-shadow:inset 0 0 0 2px var(--night)}
+
+.values{background:var(--night-deep);color:var(--cream)}
+.values .label{color:var(--yellow)}
+.values__grid{display:grid;gap:var(--s3);margin-top:var(--s6);grid-template-columns:1fr}
+@media(min-width:700px){.values__grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.values__grid{grid-template-columns:repeat(4,1fr)}}
+.flip{perspective:1200px;min-height:300px;width:100%;text-align:left;display:block}
+.flip__in{position:relative;display:block;width:100%;height:100%;min-height:300px;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.flip[aria-pressed="true"] .flip__in{transform:rotateY(180deg)}
+.flip__f{position:absolute;inset:0;border-radius:var(--r2);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:var(--s4);display:flex;align-items:flex-end}
+.flip__f--a{background:var(--yellow);color:var(--night)}
+.flip:nth-child(2) .flip__f--a{background:var(--cream);}
+.flip:nth-child(3) .flip__f--a{background:var(--coral)}
+.flip:nth-child(4) .flip__f--a{background:var(--green);color:var(--night-deep)}
+.flip__w{font-family:var(--font-title);font-weight:800;font-size:var(--fs-h2);line-height:1}
+.flip__f--b{background:var(--night-2);color:var(--cream);transform:rotateY(180deg);align-items:center;box-shadow:inset 0 0 0 2px var(--yellow);font-size:var(--fs-text)}
+
+.team{background:var(--cream);overflow:hidden}
+.team__view{margin-top:var(--s6);padding-left:var(--gutter)}
+.team__track{display:flex;gap:var(--s3);width:max-content;padding-right:var(--gutter);touch-action:pan-y}
+.member{width:min(72vw,320px);flex:none;display:grid;gap:var(--s2)}
+.member figcaption{display:grid;gap:4px;justify-items:start}
+.team__ctl{display:flex;gap:var(--s2);margin-top:var(--s4)}
+
+.close{background:var(--night);color:var(--cream);text-align:left}
+.close .wrap{display:grid;gap:var(--s4);justify-items:start}
+.close .display{max-width:14ch}
+
+@media(max-width:1100px) and (orientation:portrait){
+  .n-hero{height:auto;min-height:0;display:block;padding-top:72px}
+  .n-hero__ph{position:relative;inset:auto;aspect-ratio:3/2;height:auto}
+  .n-hero__shade{display:none}
+  .n-hero__t{padding-block:var(--s4) var(--s8)}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .n-hero{min-height:0}
+  .chapters__sticky{height:62svh;padding-top:56px}
+  .chap{min-height:90svh}
+}

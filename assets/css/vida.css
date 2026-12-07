@@ -1,0 +1,42 @@
+/* ===== VIDA ESCOLAR: crema + acentos ===== */
+[data-barba-namespace="vida"]{background:var(--cream)}
+.v-head{padding:140px 0 var(--s6)}
+.v-head .wrap{display:grid;gap:var(--s2)}
+.v-head .display{max-width:13ch}
+.world-wrap{position:relative;padding-bottom:var(--s3)}
+.filters{display:flex;gap:var(--s1);flex-wrap:wrap;padding-bottom:var(--s3)}
+.filters button{min-height:48px;padding:0 var(--s3);border-radius:99px;font-weight:600;box-shadow:inset 0 0 0 2px var(--night);transition:background .3s,color .3s}
+.filters button[aria-pressed="true"]{background:var(--night);color:var(--cream)}
+.world{position:relative;height:min(80vh,780px);overflow:hidden;background:var(--cream-d);touch-action:none;border-block:2px solid var(--night)}
+.world__in{position:absolute;left:0;top:0;will-change:transform;display:grid}
+.cell{padding:calc(var(--s1)/1);width:var(--cw);height:var(--ch)}
+.cell .ph{width:100%;height:100%;border-radius:var(--r2);pointer-events:none}
+.cell{transition:opacity .4s}
+.cell.is-off{opacity:.18}
+.world__hint{padding:var(--s2) var(--gutter);color:var(--gray)}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(10,18,36,.92)}
+.lb[hidden]{display:none}
+.lb__ph{position:fixed;border-radius:var(--r2)}
+.lb__x{position:fixed;right:var(--gutter);top:var(--s3);z-index:3}
+
+.reels{background:var(--night);color:var(--cream);padding-top:var(--section)}
+.reels .label{color:var(--yellow)}
+.reels__head{display:grid;gap:var(--s1);margin-bottom:var(--s4)}
+.reels__snap{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:auto;scrollbar-width:none}
+.reels__snap::-webkit-scrollbar{display:none}
+.reel{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;padding:var(--s2)}
+.reel__v{position:relative;height:calc(100svh - 32px);aspect-ratio:9/16;max-width:100%;border-radius:var(--r2);overflow:hidden;background:var(--night-2)}
+.reel__v video{width:100%;height:100%;object-fit:contain;background:var(--night-deep)}
+.reel__ui{position:absolute;right:var(--s2);bottom:var(--s3);display:grid;gap:var(--s2);justify-items:end}
+.heart{width:56px;height:56px;border-radius:50%;background:rgba(10,18,36,.7);color:var(--cream);display:grid;place-items:center}
+.heart svg{width:28px;height:28px;stroke:currentColor;stroke-width:2;fill:none;stroke-linejoin:round;transition:transform .3s}
+.heart[aria-pressed="true"] svg{fill:var(--coral);stroke:var(--coral)}
+.tt{min-height:48px;padding:0 var(--s3);border-radius:99px;background:var(--cream);color:var(--night);font-weight:700;display:inline-flex;align-items:center}
+
+.follow{background:var(--yellow)}
+.follow .wrap{display:grid;gap:var(--s4);justify-items:start}
+.follow h2{max-width:20ch}
+.follow__row{display:flex;gap:var(--s2);flex-wrap:wrap}
+@media(max-width:767px){.world{height:min(62svh,560px)}.reel__v{height:calc(100svh - 24px)}}
+@media(max-height:480px) and (orientation:landscape){.world{height:80svh}.reels__snap,.reel{height:100svh}.v-head{padding-top:72px}}
+@media(max-width:767px){.reel__v{width:100%;aspect-ratio:auto;border-radius:var(--r2)}.reel__v video{object-fit:cover}}
